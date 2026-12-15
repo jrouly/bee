@@ -1,6 +1,6 @@
-import { type Response } from "express";
+import * as http from "node:http";
 
-export const waitForDrain = (res: Response, onClose: () => void) =>
+export const waitForDrain = (res: http.ServerResponse, onClose: () => void) =>
   new Promise<void>((resolve) => {
     // cleanup listeners
     const cleanup = () => {

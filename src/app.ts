@@ -1,16 +1,8 @@
-import express, { type Express } from "express";
-import { runServer } from "./server.ts";
-import helmet from "helmet";
-import { serverError } from "./errors.ts";
 import { waitForDrain } from "./drain.ts";
+import { runServer } from "./server.ts";
+import type { IncomingMessage, ServerResponse } from "node:http";
 
-const app: Express = express();
-
-app.use(helmet()); // Enable security headers.
-app.disable("x-powered-by"); // Disable server version header.
-
-// Bees.
-app.get("/", async (req, res) => {
+const app = async (req: IncomingMessage, res: ServerResponse) => {
   res.writeHead(200, {
     Connection: "keep-alive",
     "Content-Type": "text/plain; charset=UTF-8",
@@ -36,8 +28,6 @@ app.get("/", async (req, res) => {
     res.off("close", onClose);
     if (!res.destroyed) res.end();
   }
-});
+};
 
-app.use(serverError); // Register fall-thru error handler.
-
-runServer(app, { port: 8080, hostname: "0.0.0.0" }); // Serve application.
+runServer(app, { port: 8080, hostname: "0.0.0.0" });

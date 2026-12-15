@@ -1,15 +1,24 @@
-import type { Express } from "express";
-import type { Server } from "node:http";
+import {
+  createServer,
+  type IncomingMessage,
+  type Server,
+  type ServerResponse,
+} from "node:http";
 
 export interface RunServer {
   readonly port: number;
   readonly hostname: string;
 }
 
-export const runServer = (app: Express, config: RunServer): Server => {
+export const runServer = <T>(
+  app: (req: IncomingMessage, res: ServerResponse) => T,
+  config: RunServer,
+): Server => {
   const { port, hostname } = config;
 
-  const server = app.listen(port, hostname);
+  const server = createServer(app);
+
+  server.listen(port, hostname);
 
   server.once("listening", () => {
     console.log(`listening on 0.0.0.0:${port}`);
@@ -25,7 +34,7 @@ export const runServer = (app: Express, config: RunServer): Server => {
   });
 
   process.on("SIGINT", () => {
-    console.log("SIGTERM received: closing http server");
+    console.log("SIGINT received: closing http server");
     server.close(() => {
       console.log("http server closed");
     });
