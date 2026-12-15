@@ -1,4 +1,0 @@
-GET        /                             direct.bees.play.controllers.BeeController.bee
-
-GET        /more                         direct.bees.play.controllers.BeeController.bees
-GET        /bees                         direct.bees.play.controllers.BeeController.bees
