@@ -12,6 +12,7 @@ export const loggingInterceptor: Interceptor = (next) => async (req, res) => {
       `method=${req.method}`,
       `status=${res.statusCode}`,
       `url=${req.url}`,
+      `userAgent="${req.headers["user-agent"]}"`,
     ];
     console.log(segments.join(" "));
   }
