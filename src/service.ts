@@ -1,5 +1,5 @@
+import type { Handler } from "@jrouly.io/lib-http";
 import { waitForDrain } from "./drain.ts";
-import type { Handler } from "./lib/handler.ts";
 
 export const beeHandler: Handler = async (req, res) => {
   res.writeHead(200, {

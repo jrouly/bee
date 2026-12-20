@@ -1,9 +1,12 @@
 import { beeHandler } from "./service.ts";
-import type { Handler, Interceptor } from "./lib/handler.ts";
-import { loggingInterceptor } from "./lib/interceptors/logging.ts";
-import { runServer } from "./lib/server.ts";
 import { pipeline } from "node:stream/promises";
 import * as fs from "node:fs";
+import {
+  type Handler,
+  type Interceptor,
+  loggingInterceptor,
+  runServer,
+} from "@jrouly.io/lib-http";
 
 const handler: Handler = async (req, res) => {
   if (req.url?.match(/favicon\.ico/)) {
