@@ -29,6 +29,6 @@
     "typescript-eslint": "^8"
   },
   "dependencies": {
-    "@jrouly.io/lib-http": "^0.0.4"
+    "@jrouly.io/lib-http": "^0.0.6"
   }
 }
